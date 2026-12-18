@@ -1,0 +1,302 @@
+/* Tema escuro inspirado no Ableton Live (Dark Mode) */
+:root {
+  --al-bg: #1e1e1e;
+  --al-surface: #252525;
+  --al-surface-alt: #2e2e2e;
+  --al-border: #3d3d3d;
+  --al-text: #d4d4d4;
+  --al-text-muted: #909090;
+  --al-accent: #ff764d;
+  --al-accent-hover: #ff8c69;
+  --al-green: #2ecc71;
+  --al-red: #e05252;
+  --al-blue: #4a90d9;
+}
+
+body {
+  background-color: var(--al-bg);
+  color: var(--al-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+
+
+/* Barra de navegação */
+.navbar {
+  background-color: #161616;
+  border-bottom: 1px solid var(--al-border);
+}
+
+.navbar-brand {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #f0f0f0;
+}
+
+/* Cartões e contentores */
+.card {
+  background-color: var(--al-surface);
+  border: 1px solid var(--al-border);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.card-header {
+  background-color: var(--al-surface-alt);
+  border-bottom: 1px solid var(--al-border);
+  color: #ececec;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.border-top {
+  border-top-color: var(--al-border);
+}
+
+/* Separadores (tabs) */
+.nav-tabs {
+  border-bottom-color: var(--al-border);
+}
+
+.nav-tabs .nav-link {
+  color: var(--al-text-muted);
+  border: 1px solid transparent;
+  border-radius: 2px 2px 0 0;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #f0f0f0;
+  border-color: transparent;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: var(--al-surface);
+  border-color: var(--al-border) var(--al-border) var(--al-surface);
+  color: var(--al-accent);
+  font-weight: 600;
+}
+
+/* Lista de projetos */
+.list-group-item {
+  background-color: var(--al-surface);
+  border-color: var(--al-border);
+  color: var(--al-text);
+  border-radius: 2px;
+  transition: background-color 0.12s ease;
+}
+
+.list-group-item-action:hover,
+.list-group-item-action:focus {
+  background-color: var(--al-surface-alt);
+  color: #ffffff;
+}
+
+.list-group-item.active {
+  background-color: var(--al-surface-alt);
+  border-color: var(--al-accent);
+  border-left: 3px solid var(--al-accent);
+  color: #ffffff;
+}
+
+.list-group-item.active .badge {
+  background-color: var(--al-accent);
+  color: #161616;
+}
+
+/* Formulários */
+.form-label {
+  color: var(--al-text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-control,
+.form-select {
+  background-color: #1a1a1a;
+  border: 1px solid var(--al-border);
+  border-radius: 2px;
+  color: #e6e6e6;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #1a1a1a;
+  border-color: var(--al-accent);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 118, 77, 0.25);
+}
+
+.form-control::file-selector-button {
+  background-color: var(--al-surface-alt);
+  color: var(--al-text);
+  border: 0;
+  border-right: 1px solid var(--al-border);
+}
+
+.form-control::placeholder {
+  color: #666666;
+}
+
+/* Botões */
+.btn {
+  border-radius: 2px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary {
+  background-color: var(--al-accent);
+  border-color: var(--al-accent);
+  color: #161616;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--al-accent-hover);
+  border-color: var(--al-accent-hover);
+  color: #161616;
+}
+
+.btn-outline-primary {
+  color: var(--al-accent);
+  border-color: var(--al-accent);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--al-accent);
+  border-color: var(--al-accent);
+  color: #161616;
+}
+
+.btn-outline-secondary,
+.btn-outline-light {
+  color: var(--al-text);
+  border-color: var(--al-border);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-light:hover {
+  background-color: var(--al-surface-alt);
+  border-color: #666666;
+  color: #ffffff;
+}
+
+.btn-success {
+  background-color: #278f54;
+  border-color: #278f54;
+}
+
+.btn-danger {
+  background-color: #b83b3b;
+  border-color: #b83b3b;
+}
+
+.btn-outline-danger {
+  color: var(--al-red);
+  border-color: var(--al-red);
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--al-red);
+  border-color: var(--al-red);
+  color: #ffffff;
+}
+
+/* Tabelas */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--al-text);
+  --bs-table-border-color: var(--al-border);
+  --bs-table-hover-bg: var(--al-surface-alt);
+  --bs-table-hover-color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.table thead th {
+  color: var(--al-text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom-width: 1px;
+}
+
+/* Badges e textos auxiliares */
+.badge {
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge.bg-success {
+  background-color: #278f54;
+}
+
+.badge.bg-secondary {
+  background-color: #444444;
+  color: #e0e0e0;
+}
+
+.text-muted {
+  color: var(--al-text-muted);
+}
+
+/* Alertas e mensagens */
+#areaMensagens .alert {
+  margin-bottom: 1rem;
+  border-radius: 2px;
+}
+
+.alert-success {
+  background-color: rgba(46, 204, 113, 0.14);
+  border-color: #278f54;
+  color: #a9e6c1;
+}
+
+.alert-danger {
+  background-color: rgba(224, 82, 82, 0.14);
+  border-color: #b83b3b;
+  color: #f3b2b2;
+}
+
+.alert-secondary {
+  background-color: #1a1a1a;
+  border-color: var(--al-border);
+  color: var(--al-text);
+}
+
+.alert .btn-close {
+  filter: invert(1) grayscale(100%) brightness(160%);
+}
+
+/* Modais */
+.modal-content {
+  background-color: var(--al-surface);
+  border: 1px solid var(--al-border);
+  border-radius: 3px;
+  color: var(--al-text);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--al-border);
+}
+
+.modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(160%);
+}
+
+code {
+  color: var(--al-accent);
+}

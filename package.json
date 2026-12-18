@@ -1,0 +1,24 @@
+{
+  "name": "plataforma-colaboracao-musical",
+  "version": "0.5.0",
+  "description": "Plataforma de Colaboração Musical Assíncrona - implementação da 5.ª iteração (UC03, UC04, UC07, UC08)",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "jest",
+    "test:cobertura": "jest --coverage",
+	"start": "npm run build && node dist/servidor.js"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.20.8",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

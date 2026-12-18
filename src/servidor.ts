@@ -1,0 +1,166 @@
+import express, { Request, Response } from "express";
+import path from "path";
+import { ComposicaoAplicacao } from "./config/composicao";
+import { ErroDominio } from "./dominio/erros";
+import { EstadoContribuicao } from "./dominio/entidades";
+import { Cenario } from "./teste/stubs/cenario";
+
+const app = express();
+const PORTA = Number(process.env.PORT ?? 3000);
+
+app.use(express.json({ limit: "110mb" }));
+app.use(express.static(path.join(__dirname, "../public")));
+
+// Composição da aplicação com os stubs em memória existentes
+const cenario = new Cenario();
+const composicao = new ComposicaoAplicacao(cenario.infra);
+composicao.configurar();
+
+// Semear uma contribuição pendente inicial para facilitar a demonstração do UC03
+void cenario.semear(EstadoContribuicao.PENDENTE, cenario.u.colaborador, "Guitarra");
+
+function tratarErro(res: Response, erro: unknown): void {
+  if (erro instanceof ErroDominio) {
+    res.status(400).json({ erro: erro.mensagem });
+    return;
+  }
+  res.status(500).json({ erro: "Erro interno do servidor." });
+}
+
+// Listar projetos do utilizador (Selecionar Projeto)
+app.get("/api/projetos", async (req: Request, res: Response) => {
+  try {
+    const idUtilizador = Number(req.query.idUtilizador);
+    const projetos = await composicao.servicos.projectos.listar(idUtilizador);
+    res.json(projetos);
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Selecionar projeto específico
+app.get("/api/projetos/:id", async (req: Request, res: Response) => {
+  try {
+    const idProjeto = Number(req.params.id);
+    const idUtilizador = Number(req.query.idUtilizador);
+    const projeto = await composicao.servicos.projectos.seleccionar(idProjeto, idUtilizador);
+    res.json(projeto);
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Concluir projeto (UC08)
+app.post("/api/projetos/:id/concluir", async (req: Request, res: Response) => {
+  try {
+    const idProjeto = Number(req.params.id);
+    const idActor = Number(req.body.idActor);
+    await composicao.servicos.projectos.concluir(idProjeto, idActor);
+    res.json({ mensagem: "Projeto concluído." });
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Submeter contribuição (UC04)
+app.post("/api/projetos/:id/contribuicoes", async (req: Request, res: Response) => {
+  try {
+    const idProjeto = Number(req.params.id);
+    const { nome, formato, tamanhoBytes, duracao, dadosBase64, instrumento, notasExecucao, idAutor } = req.body;
+    const dados = dadosBase64 ? Buffer.from(String(dadosBase64), "base64") : Buffer.alloc(0);
+
+    const contribuicao = await composicao.servicos.contribuicoes.submeter(
+      idProjeto,
+      {
+        nome: String(nome ?? ""),
+        formato: String(formato ?? ""),
+        tamanhoBytes: Number(tamanhoBytes ?? 0),
+        duracao: Number(duracao ?? 120),
+        dados,
+      },
+      String(instrumento ?? ""),
+      String(notasExecucao ?? ""),
+      Number(idAutor),
+    );
+    res.status(201).json(contribuicao);
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Listar contribuições pendentes (UC03)
+app.get("/api/projetos/:id/pendentes", async (req: Request, res: Response) => {
+  try {
+    const idProjeto = Number(req.params.id);
+    const idActor = Number(req.query.idActor);
+    const pendentes = await composicao.servicos.avaliacao.listarPendentes(idProjeto, idActor);
+    res.json(pendentes);
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Pré-ouvir streams (UC03)
+app.get("/api/contribuicoes/:id/pre-ouvir", async (req: Request, res: Response) => {
+  try {
+    const idContribuicao = Number(req.params.id);
+    const idActor = Number(req.query.idActor);
+    const streams = await composicao.servicos.avaliacao.preOuvir(idContribuicao, idActor);
+
+    // Devolve o número de streams e a ordem esperada (faixa guia + aprovadas + pendente)
+    const ordem = streams.map((_, indice) => {
+      if (indice === 0) return "Faixa guia";
+      if (indice === streams.length - 1) return "Contribuição pendente";
+      return `Contribuição aprovada #${indice}`;
+    });
+    res.json({ totalStreams: streams.length, ordem });
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Aprovar contribuição (UC03)
+app.post("/api/contribuicoes/:id/aprovar", async (req: Request, res: Response) => {
+  try {
+    const idContribuicao = Number(req.params.id);
+    const idActor = Number(req.body.idActor);
+    await composicao.servicos.avaliacao.aprovar(idContribuicao, idActor);
+    res.json({ mensagem: "Contribuição aprovada." });
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Rejeitar contribuição (UC03)
+app.post("/api/contribuicoes/:id/rejeitar", async (req: Request, res: Response) => {
+  try {
+    const idContribuicao = Number(req.params.id);
+    const { idActor, justificacao } = req.body;
+    await composicao.servicos.avaliacao.rejeitar(idContribuicao, Number(idActor), String(justificacao ?? ""));
+    res.json({ mensagem: "Contribuição rejeitada." });
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+// Listar notificações do utilizador (UC07)
+app.get("/api/notificacoes", async (req: Request, res: Response) => {
+  try {
+    const idUtilizador = Number(req.query.idUtilizador);
+    const notificacoes = await cenario.repoNotificacoes.listarPorDestinatario(idUtilizador);
+    res.json(
+      notificacoes.map((n) => ({
+        id: n.getId(),
+        mensagem: n.getMensagem(),
+        dataHora: n.getDataHora(),
+        lida: n.isLida(),
+      })),
+    );
+  } catch (erro) {
+    tratarErro(res, erro);
+  }
+});
+
+app.listen(PORTA, () => {
+  console.log(`Servidor disponível em http://localhost:${PORTA}`);
+});
