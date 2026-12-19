@@ -18,6 +18,7 @@
           <option value="2">Bruno Colaborador (colaborador)</option>
           <option value="5">Eva Colaboradora (colaborador)</option>
           <option value="3">Carla Ouvinte (ouvinte)</option>
+          <option value="4">Diogo Estranho (sem participação)</option>
         </select>
         <button id="btnNotificacoes" class="btn btn-outline-light btn-sm position-relative" data-bs-toggle="modal" data-bs-target="#modalNotificacoes">
           Notificações
@@ -31,10 +32,10 @@
     <div id="areaMensagens"></div>
 
     <div class="row g-4">
-      <!-- Selecionar Projeto & UC08 -->
+      <!-- Seleccionar Projecto & Concluir Projecto -->
       <div class="col-lg-4">
         <div class="card shadow-sm h-100">
-          <div class="card-header bg-dark fw-semibold">Projetos</div>
+          <div class="card-header bg-dark fw-semibold">Projectos</div>
           <div class="card-body">
             <div id="listaProjetos" class="list-group mb-3"></div>
             <div id="detalheProjeto" class="border-top pt-3 d-none text-white">
@@ -42,26 +43,29 @@
               <p class="mb-1 small">Estado: <span id="projEstado" class="badge"></span></p>
               <p class="mb-3 small">Papel: <span id="projPapel" class="text-lowercase fw-medium"></span></p>
               <button id="btnConcluirProjeto" class="btn btn-outline-danger btn-sm w-100 d-none">
-                Concluir projeto (UC08)
+                Concluir projecto
               </button>
+              <div id="avisoConcluido" class="alert alert-secondary small mb-0 d-none">
+                Projecto concluído. Já não aceita contribuições.
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- UC04 & UC03 -->
+      <!-- Submeter e Avaliar Contribuições -->
       <div class="col-lg-8">
         <div class="card shadow-sm mb-4">
           <div class="card-header bg-dark">
             <ul class="nav nav-tabs card-header-tabs" id="tabsFuncionalidades" role="tablist">
               <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="tab-submeter" data-bs-toggle="tab" data-bs-target="#painel-submeter" type="button" role="tab">
-                  Submeter Contribuição (UC04)
+                  Submeter Contribuição
                 </button>
               </li>
               <li class="nav-item" role="presentation">
                 <button class="nav-link" id="tab-avaliar" data-bs-toggle="tab" data-bs-target="#painel-avaliar" type="button" role="tab">
-                  Avaliar Contribuições (UC03)
+                  Avaliar Contribuições
                 </button>
               </li>
             </ul>
@@ -83,7 +87,7 @@
                   <textarea id="inputNotas" class="form-control" rows="2"></textarea>
                 </div>
                 <div class="d-flex gap-2">
-                  <button type="submit" class="btn btn-primary">Submeter</button>
+                  <button type="submit" id="btnSubmeter" class="btn btn-primary">Submeter</button>
                   <button type="button" id="btnCancelarSubmissao" class="btn btn-outline-secondary">Cancelar</button>
                 </div>
               </form>
@@ -92,8 +96,8 @@
             <!-- UC03 -->
             <div class="tab-pane fade" id="painel-avaliar" role="tabpanel">
               <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="small text-muted">Contribuições pendentes do projeto selecionado</span>
-                <button id="btnAtualizarPendentes" class="btn btn-sm btn-outline-primary">Atualizar lista</button>
+                <span class="small text-muted">Contribuições pendentes do projecto seleccionado</span>
+                <button id="btnAtualizarPendentes" class="btn btn-sm btn-outline-primary">Actualizar lista</button>
               </div>
               <div class="table-responsive">
                 <table class="table table-sm table-hover align-middle">
@@ -104,16 +108,16 @@
                       <th>Instrumento</th>
                       <th>Duração (s)</th>
                       <th>Notas</th>
-                      <th class="text-end">Ações</th>
+                      <th class="text-end">Acções</th>
                     </tr>
                   </thead>
                   <tbody id="tabelaPendentes">
-                    <tr><td colspan="6" class="text-center text-muted">Selecione um projeto.</td></tr>
+                    <tr><td colspan="6" class="text-center text-muted">Seleccione um projecto.</td></tr>
                   </tbody>
                 </table>
               </div>
               <div id="painelPreEscuta" class="alert alert-secondary mt-3 d-none">
-                <div class="fw-semibold small mb-1">Pré-escuta (Web Audio API — faixa guia + aprovadas + pendente)</div>
+                <div class="fw-semibold small mb-1">Pré-escuta — ordem das faixas: faixa guia, aprovadas e pendente</div>
                 <div id="listaStreams" class="small"></div>
               </div>
             </div>
@@ -151,9 +155,10 @@
         <div class="modal-body">
           <label for="inputJustificacao" class="form-label">Justificação (obrigatória)</label>
           <textarea id="inputJustificacao" class="form-control" rows="3"></textarea>
+          <div id="erroRejeicao" class="text-danger small mt-2 d-none" role="alert"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btnCancelarRejeicao" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
           <button type="button" id="btnConfirmarRejeicao" class="btn btn-danger">Rejeitar</button>
         </div>
       </div>
@@ -165,7 +170,7 @@
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Notificações (UC07)</h5>
+          <h5 class="modal-title">Notificações</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
         <div class="modal-body">

@@ -4,7 +4,7 @@ module.exports = {
   testEnvironment: "node",
   roots: ["<rootDir>/src"],
   testMatch: ["**/*.test.ts"],
-  collectCoverageFrom: ["src/**/*.ts", "!src/teste/**", "!src/**/index.ts"],
+  collectCoverageFrom: ["src/**/*.ts", "!src/teste/**", "!src/servidor.ts", "!src/**/index.ts"],
   coverageDirectory: "cobertura",
   coverageReporters: ["text", "text-summary", "lcov"],
 };

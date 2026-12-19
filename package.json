@@ -8,7 +8,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "jest",
     "test:cobertura": "jest --coverage",
-	"start": "npm run build && node dist/servidor.js"
+    "start": "npm run build && node dist/servidor.js"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

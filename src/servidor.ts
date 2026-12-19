@@ -1,4 +1,4 @@
-import express, { Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 import path from "path";
 import { ComposicaoAplicacao } from "./config/composicao";
 import { ErroDominio } from "./dominio/erros";
@@ -8,7 +8,10 @@ import { Cenario } from "./teste/stubs/cenario";
 const app = express();
 const PORTA = Number(process.env.PORT ?? 3000);
 
-app.use(express.json({ limit: "110mb" }));
+// Nota: os identificadores de utilizador (idUtilizador, idActor, idAutor) são enviados pelo cliente
+// e aceites tal como chegam; a autenticação (R16) está fora do âmbito desta iteração.
+// O limite cobre 100 MB em base64 (~133 MB) mais os restantes campos.
+app.use(express.json({ limit: "140mb" }));
 app.use(express.static(path.join(__dirname, "../public")));
 
 // Composição da aplicação com os stubs em memória existentes
@@ -27,7 +30,7 @@ function tratarErro(res: Response, erro: unknown): void {
   res.status(500).json({ erro: "Erro interno do servidor." });
 }
 
-// Listar projetos do utilizador (Selecionar Projeto)
+// Listar projectos do utilizador (Seleccionar Projecto)
 app.get("/api/projetos", async (req: Request, res: Response) => {
   try {
     const idUtilizador = Number(req.query.idUtilizador);
@@ -38,7 +41,7 @@ app.get("/api/projetos", async (req: Request, res: Response) => {
   }
 });
 
-// Selecionar projeto específico
+// Seleccionar projecto específico
 app.get("/api/projetos/:id", async (req: Request, res: Response) => {
   try {
     const idProjeto = Number(req.params.id);
@@ -50,13 +53,13 @@ app.get("/api/projetos/:id", async (req: Request, res: Response) => {
   }
 });
 
-// Concluir projeto (UC08)
+// Concluir projecto (UC08)
 app.post("/api/projetos/:id/concluir", async (req: Request, res: Response) => {
   try {
     const idProjeto = Number(req.params.id);
     const idActor = Number(req.body.idActor);
     await composicao.servicos.projectos.concluir(idProjeto, idActor);
-    res.json({ mensagem: "Projeto concluído." });
+    res.json({ mensagem: "Projecto concluído." });
   } catch (erro) {
     tratarErro(res, erro);
   }
@@ -66,7 +69,7 @@ app.post("/api/projetos/:id/concluir", async (req: Request, res: Response) => {
 app.post("/api/projetos/:id/contribuicoes", async (req: Request, res: Response) => {
   try {
     const idProjeto = Number(req.params.id);
-    const { nome, formato, tamanhoBytes, duracao, dadosBase64, instrumento, notasExecucao, idAutor } = req.body;
+    const { nome, formato, duracao, dadosBase64, instrumento, notasExecucao, idAutor } = req.body;
     const dados = dadosBase64 ? Buffer.from(String(dadosBase64), "base64") : Buffer.alloc(0);
 
     const contribuicao = await composicao.servicos.contribuicoes.submeter(
@@ -74,8 +77,9 @@ app.post("/api/projetos/:id/contribuicoes", async (req: Request, res: Response) 
       {
         nome: String(nome ?? ""),
         formato: String(formato ?? ""),
-        tamanhoBytes: Number(tamanhoBytes ?? 0),
-        duracao: Number(duracao ?? 120),
+        // O tamanho é o dos dados recebidos, não o declarado pelo cliente (R3)
+        tamanhoBytes: dados.length,
+        duracao: Number(duracao ?? 0),
         dados,
       },
       String(instrumento ?? ""),
@@ -159,6 +163,19 @@ app.get("/api/notificacoes", async (req: Request, res: Response) => {
   } catch (erro) {
     tratarErro(res, erro);
   }
+});
+
+// Erros do processamento do pedido (corpo demasiado grande, JSON inválido) devolvidos em JSON
+app.use((erro: { type?: string }, _req: Request, res: Response, next: NextFunction) => {
+  if (erro?.type === "entity.too.large") {
+    res.status(413).json({ erro: "O ficheiro excede o tamanho máximo permitido (100 MB)." });
+    return;
+  }
+  if (erro?.type === "entity.parse.failed") {
+    res.status(400).json({ erro: "Pedido inválido." });
+    return;
+  }
+  next(erro);
 });
 
 app.listen(PORTA, () => {
