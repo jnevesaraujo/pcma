@@ -24,20 +24,29 @@ npm start                      # compila e inicia o servidor em http://localhost
 ## Organização (ver secção 8.6 do documento)
 
 ```
-public/            interface web (Bootstrap 5) servida pelo Express
-├── index.html     estrutura da interface e modais
-├── styles.css     estilos complementares
-└── app.js         cliente HTTP (fetch) ligado à API REST
-
-src/
-├── apresentacao   vistas (interfaces) e apresentadores (MVP)
-├── dominio        entidades, serviços e erros
-├── dados          interfaces dos repositórios
-├── armazenamento  interface IArmazenamentoAudio
-├── transversal    DTO
-├── config         raiz de composição (injeção de dependências)
-├── servidor.ts    servidor Express (API REST e ficheiros estáticos)
-└── teste          stubs, simuladores, dados de teste e testes
+/plataforma-colaboracao-musical
+│
+├── public/                 interface web (Bootstrap 5) servida pelo Express
+│	├── index.html          estrutura da interface e modais
+│	├── styles.css          estilos complementares
+│	└── app.js              cliente HTTP (fetch) ligado à API REST
+│
+├── src
+│   ├── apresentacao        vistas (interfaces) e apresentadores (MVP)
+│   ├── dominio
+│   │   ├── entidades       entidades, enumeradores e objectos de estado
+│   │   ├── servicos        interfaces e serviços de domínio, validador
+│   │   └── erros           excepções de domínio
+│   ├── dados               interfaces dos repositórios
+│   ├── armazenamento       IArmazenamentoAudio
+│   ├── transversal         DTO
+│   ├── config              composição e injecção de dependências
+│   └── teste               stubs, simuladores, dados de teste e testes
+│
+├── package.json 
+├── tsconfig.json 
+├── jest.config.js
+└── README.md
 
 ```
 
