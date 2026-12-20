@@ -53,3 +53,51 @@ npm start                      # compila e inicia o servidor em http://localhost
 Os repositórios PostgreSQL, o adaptador S3 e o canal de email não fazem parte desta iteração: o domínio depende apenas das interfaces, e tanto os testes como o servidor Express (`src/servidor.ts`) utilizam os stubs em memória de `src/teste/stubs`. 
 
 A API REST e a interface web (`public/`) encontram-se implementadas apenas para efeitos de ligação e demonstração sobre esses stubs.
+
+## Capturas de Ecrã
+
+### Testes e cobertura de código
+
+![Execução dos testes](screenshots/npm-run-test.png)
+*Execução de `npm run test`*
+
+![Execução dos testes com cobertura de código](screenshots/npm-run-test-cobertura.png)
+*Execução de `npm run test:cobertura` (9 suites aprovadas, 130 testes aprovados; 99,18% de instruções, 98,33% de ramos, 96,92% de funções e 99,16% de linhas).*
+
+### Fluxos principais (Interface Web)
+
+![Ecrã A](screenshots/localhost_3000_ecra_A.png)
+*A — Ecrã geral: lista de projectos, estado e papel.*
+
+![Ecrã B](screenshots/localhost_3000_ecra_B.png)
+*B — Submeter Contribuição (UC04) com formulário preenchido.*
+
+![Ecrã B sucesso](screenshots/localhost_3000_ecra_B_sucesso.png)
+*B (sucesso) — Submeter Contribuição (UC04): confirmação de submissão pendente.*
+
+![Ecrã D](screenshots/localhost_3000_ecra_D.png)
+*D — Pré-escuta (ordem das faixas).*
+
+![Ecrã E](screenshots/localhost_3000_ecra_E.png)
+*E — Confirmação de conclusão (UC08).*
+
+![Ecrã F](screenshots/localhost_3000_ecra_F.png)
+*F — Projecto concluído: aviso e formulário desactivado.*
+
+![Ecrã G](screenshots/localhost_3000_ecra_G.png)
+*G — Notificações (UC07).*
+
+### Validações e cenários de erro
+
+![Ecrã H](screenshots/localhost_3000_ecra_H.png)
+*H — Rejeição sem justificação: erro dentro do diálogo (R7).*
+
+![Ecrã H erro](screenshots/localhost_3000_ecra_I.png)
+*I (erro) — Ficheiro com formato inválido (R3).*
+
+![Ecrã H erro](screenshots/localhost_3000_ecra_J.png)
+*J (erro) — Ficheiro acima de 100 MB (R3).*
+
+![Ecrã H erro](screenshots/localhost_3000_ecra_M.png)
+*M (erro) — Submissão em projecto concluído (R4, CT04.4).*
+
