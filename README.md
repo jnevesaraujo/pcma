@@ -59,6 +59,7 @@ A API REST e a interface web (`public/`) encontram-se implementadas apenas para 
 ### Testes e cobertura de código
 
 ![Execução dos testes](screenshots/npm-run-test.png)
+
 *Execução de `npm run test`*
 
 ![Execução dos testes com cobertura de código](screenshots/npm-run-test-cobertura.png)
@@ -66,12 +67,9 @@ A API REST e a interface web (`public/`) encontram-se implementadas apenas para 
 
 ### Fluxos principais (Interface Web)
 
-<p align="center">
-  <img src="screenshots/localhost_3000_ecra_A.png" alt="Description" width="500" />
-  <br />
-  <em>A — Ecrã geral: lista de projectos, estado e papel.</em>
-</p>
+![Ecrã A](screenshots/localhost_3000_ecra_A.png)
 
+*A — Ecrã geral: lista de projectos, estado e papel.*
 
 ![Ecrã B](screenshots/localhost_3000_ecra_B.png)
 *B — Submeter Contribuição (UC04) com formulário preenchido.*
