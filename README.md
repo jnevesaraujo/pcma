@@ -66,9 +66,12 @@ A API REST e a interface web (`public/`) encontram-se implementadas apenas para 
 
 ### Fluxos principais (Interface Web)
 
-![Ecrã A](screenshots/localhost_3000_ecra_A.png)
+<p align="center">
+  <img src="screenshots/localhost_3000_ecra_A.png" alt="Description" width="500" />
+  <br />
+  <em>A — Ecrã geral: lista de projectos, estado e papel.</em>
+</p>
 
-*A — Ecrã geral: lista de projectos, estado e papel.*
 
 ![Ecrã B](screenshots/localhost_3000_ecra_B.png)
 *B — Submeter Contribuição (UC04) com formulário preenchido.*
